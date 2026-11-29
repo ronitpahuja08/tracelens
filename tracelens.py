@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 def parse_trace(value):
-    if not isinstance(value, dict) or value.get("version") != 1:
+    if not isinstance(value, dict) or type(value.get("version")) is not int or value["version"] != 1:
         raise ValueError("trace must be an object with version 1")
     if not isinstance(value.get("run_id"), str) or not value["run_id"].strip():
         raise ValueError("run_id must be a non-empty string")

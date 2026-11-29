@@ -1,9 +1,36 @@
 import unittest
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
 
 from tracelens import parse_trace, summarize
 
 
 class TraceTests(unittest.TestCase):
+    def test_cli_reads_example_and_rejects_invalid_json(self):
+        root = Path(__file__).resolve().parent.parent
+        result = subprocess.run(
+            [sys.executable, str(root / "tracelens.py"), str(root / "examples" / "sample.json")],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(json.loads(result.stdout)["input_tokens"], 150)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "invalid.json"
+            path.write_text("{", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(root / "tracelens.py"), str(path)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("Unable to import trace", result.stderr)
+
+    def test_rejects_boolean_version(self):
+        with self.assertRaisesRegex(ValueError, "version"):
+            parse_trace({"version": True, "run_id": "r", "events": []})
+
     def test_summary_handles_out_of_order_events_and_missing_usage(self):
         trace = parse_trace({"version": 1, "run_id": "run", "events": [
             {"id": "b", "type": "error", "timestamp": "2026-01-01T00:00:03Z"},
