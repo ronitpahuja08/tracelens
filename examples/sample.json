@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "run_id": "support-demo",
+  "events": [
+    {"id": "start", "type": "user", "timestamp": "2026-01-01T10:00:00Z", "text": "Find the refund policy"},
+    {"id": "search", "type": "tool", "timestamp": "2026-01-01T10:00:01Z", "text": "Search documentation"},
+    {"id": "answer", "type": "assistant", "timestamp": "2026-01-01T10:00:03Z", "text": "Refunds are available within 30 days.", "input_tokens": 150, "output_tokens": 20}
+  ]
+}

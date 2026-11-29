@@ -1,0 +1,12 @@
+# TraceLens
+
+TraceLens is a local-first agent trace viewer in development. Its first slice imports a versioned JSON trace and summarizes events, errors, elapsed time and reported token usage without uploading data.
+
+```sh
+python tracelens.py examples/sample.json
+python -m unittest discover -s tests
+```
+
+Requires Python 3.11 or later and no third-party packages. The JSON format has `version: 1`, a `run_id`, and an `events` array. Every event requires a unique `id`, `type` and timezone-aware ISO 8601 `timestamp`; token counts are optional non-negative integers. Missing usage is reported as `null`, not zero. Duration measures the span between the earliest and latest event timestamps, not necessarily total wall-clock runtime.
+
+The timeline interface, privacy controls, format adapters and AgentBench integration are planned in [the roadmap](tasks/plan.md).
