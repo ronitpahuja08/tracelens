@@ -2,6 +2,8 @@
 
 TraceLens is a local-first agent trace viewer in development. Its first slice imports a versioned JSON trace and summarizes events, errors, elapsed time and reported token usage without uploading data.
 
+The summary also counts events by type, making it easier to see the mix of user, assistant, tool, and error events in a run.
+
 ```sh
 python tracelens.py examples/sample.json
 python -m unittest discover -s tests

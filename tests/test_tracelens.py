@@ -39,7 +39,13 @@ class TraceTests(unittest.TestCase):
         summary = summarize(trace)
         self.assertEqual(summary["duration_seconds"], 3)
         self.assertEqual(summary["errors"], 1)
+        self.assertEqual(summary["events_by_type"], {"error": 1, "tool": 1})
         self.assertIsNone(summary["input_tokens"])
+
+    def test_empty_trace_has_no_event_types(self):
+        summary = summarize(parse_trace({"version": 1, "run_id": "empty", "events": []}))
+        self.assertEqual(summary["events_by_type"], {})
+        self.assertIsNone(summary["duration_seconds"])
 
     def test_rejects_duplicate_ids_and_unzoned_timestamps(self):
         event = {"id": "a", "type": "tool", "timestamp": "2026-01-01T00:00:00Z"}

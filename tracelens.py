@@ -3,6 +3,7 @@
 import argparse
 import json
 import sys
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
@@ -47,6 +48,7 @@ def summarize(trace):
     return {
         "run_id": trace["run_id"],
         "events": len(events),
+        "events_by_type": dict(sorted(Counter(event["type"] for event in events).items())),
         "errors": sum(event["type"] == "error" for event in events),
         "duration_seconds": (max(times) - min(times)).total_seconds() if times else None,
         **usage,
