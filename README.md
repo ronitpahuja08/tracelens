@@ -4,6 +4,10 @@ TraceLens is a local-first agent trace viewer in development. Its first slice im
 
 The summary also counts events by type, making it easier to see the mix of user, assistant, tool, and error events in a run.
 
+![Illustration of the sample command and its JSON output](docs/sample-output.svg)
+
+This illustration reflects the included sample CLI output. The interactive timeline viewer is planned, not yet implemented.
+
 ```sh
 python tracelens.py examples/sample.json
 python -m unittest discover -s tests

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" role="img" aria-labelledby="title desc">
+  <title id="title">TraceLens sample command output</title>
+  <desc id="desc">Illustrated terminal output showing three events, zero errors, three seconds, 150 input tokens and 20 output tokens.</desc>
+  <rect width="760" height="360" rx="14" fill="#101a2a"/>
+  <rect width="760" height="42" rx="14" fill="#22334b"/>
+  <circle cx="24" cy="21" r="5" fill="#ef7777"/><circle cx="43" cy="21" r="5" fill="#edc36b"/><circle cx="62" cy="21" r="5" fill="#70d3a0"/>
+  <text x="90" y="27" fill="#d9e6f4" font-family="monospace" font-size="14">TraceLens · sample output illustration</text>
+  <g font-family="monospace" font-size="16" fill="#dce8f5">
+    <text x="25" y="76" fill="#78e1b1">$ python tracelens.py examples/sample.json</text>
+    <text x="25" y="105">{</text>
+    <text x="45" y="130">"run_id": "support-demo",</text>
+    <text x="45" y="155">"events": 3,</text>
+    <text x="45" y="180">"events_by_type": {"assistant": 1, "tool": 1, "user": 1},</text>
+    <text x="45" y="205">"errors": 0,</text>
+    <text x="45" y="230">"duration_seconds": 3.0,</text>
+    <text x="45" y="255">"input_tokens": 150,</text>
+    <text x="45" y="280">"output_tokens": 20</text>
+    <text x="25" y="305">}</text>
+  </g>
+</svg>
