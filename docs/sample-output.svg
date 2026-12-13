@@ -17,4 +17,5 @@
     <text x="45" y="280">"output_tokens": 20</text>
     <text x="25" y="305">}</text>
   </g>
+  <text x="25" y="338" fill="#aebed0" font-family="monospace" font-size="12">Illustrated excerpt: token reporting counts are also included in CLI output.</text>
 </svg>

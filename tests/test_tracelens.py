@@ -47,6 +47,16 @@ class TraceTests(unittest.TestCase):
         self.assertEqual(summary["events_by_type"], {})
         self.assertIsNone(summary["duration_seconds"])
 
+    def test_token_coverage_distinguishes_missing_and_zero_usage(self):
+        trace = parse_trace({"version": 1, "run_id": "r", "events": [
+            {"id": "a", "type": "tool", "timestamp": "2026-01-01T00:00:00Z", "input_tokens": 0},
+            {"id": "b", "type": "tool", "timestamp": "2026-01-01T00:00:01Z"},
+        ]})
+        summary = summarize(trace)
+        self.assertEqual(summary["input_tokens"], 0)
+        self.assertEqual(summary["input_tokens_reported_events"], 1)
+        self.assertEqual(summary["output_tokens_reported_events"], 0)
+
     def test_rejects_duplicate_ids_and_unzoned_timestamps(self):
         event = {"id": "a", "type": "tool", "timestamp": "2026-01-01T00:00:00Z"}
         with self.assertRaisesRegex(ValueError, "duplicate"):

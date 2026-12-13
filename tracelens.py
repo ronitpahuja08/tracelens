@@ -45,6 +45,7 @@ def summarize(trace):
     for key in ("input_tokens", "output_tokens"):
         values = [event[key] for event in events if key in event]
         usage[key] = sum(values) if values else None
+        usage[f"{key}_reported_events"] = len(values)
     return {
         "run_id": trace["run_id"],
         "events": len(events),
